@@ -12,7 +12,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.5
-      - run: unzip -q ScheduleWidget.zip
+      - run: unzip -q "$(ls *.zip | head -n 1)"
+      - run: ls
       - run: cd ScheduleWidget && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
